@@ -11,6 +11,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -85,13 +94,48 @@ public class RegisterActivity extends AppCompatActivity {
         }
         if (!ok) return;
 
-        if (Auth.register(this, name, email, pass)) {
-            Toast.makeText(this, Lang.get(this, Lang.REG_OK), Toast.LENGTH_SHORT).show();
-            Intent i = new Intent(this, MainActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
-        } else {
-            tilEmail.setError(Lang.get(this, Lang.ERR_EMAIL_EXISTS));
-        }
+        MaterialButton btn = findViewById(R.id.btnRegister);
+        btn.setEnabled(false);
+
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        auth.createUserWithEmailAndPassword(email, pass)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && auth.getCurrentUser() != null) {
+                        UserProfileChangeRequest profile = new UserProfileChangeRequest.Builder()
+                                .setDisplayName(name)
+                                .build();
+                        auth.getCurrentUser().updateProfile(profile)
+                                .addOnCompleteListener(t -> {
+                                    Map<String, Object> user = new HashMap<>();
+                                    user.put("name", name);
+                                    user.put("email", email);
+                                    user.put("role", "farmer");
+                                    user.put("createdAt", FieldValue.serverTimestamp());
+
+                                    FirebaseFirestore.getInstance()
+                                            .collection("users")
+                                            .document(auth.getCurrentUser().getUid())
+                                            .set(user)
+                                            .addOnCompleteListener(t2 -> goToMain());
+                                });
+                    } else {
+                        btn.setEnabled(true);
+                        Exception e = task.getException();
+                        if (e instanceof FirebaseAuthUserCollisionException) {
+                            tilEmail.setError(Lang.get(this, Lang.ERR_EMAIL_EXISTS));
+                        } else if (e instanceof FirebaseNetworkException) {
+                            tilEmail.setError(Lang.get(this, Lang.ERR_NETWORK));
+                        } else {
+                            tilEmail.setError(Lang.get(this, Lang.ERR_GENERIC));
+                        }
+                    }
+                });
+    }
+
+    private void goToMain() {
+        Toast.makeText(this, Lang.get(this, Lang.REG_OK), Toast.LENGTH_SHORT).show();
+        Intent i = new Intent(this, MainActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
     }
 }

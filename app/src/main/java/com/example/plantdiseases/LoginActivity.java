@@ -1,7 +1,6 @@
 package com.example.plantdiseases;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.TextView;
@@ -11,6 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.FirebaseNetworkException;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -28,7 +31,6 @@ public class LoginActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
 
-        // Все тексты берём из Lang: язык, выбранный раньше, применяется сам
         ((TextView) findViewById(R.id.tvTitle)).setText(Lang.get(this, Lang.LOGIN));
         ((TextView) findViewById(R.id.tvHint)).setText(Lang.get(this, Lang.LOGIN_HINT));
         tilEmail.setHint(Lang.get(this, Lang.EMAIL));
@@ -68,12 +70,28 @@ public class LoginActivity extends AppCompatActivity {
         }
         if (!ok) return;
 
-        if (Auth.login(this, email, pass)) {
-            Intent i = new Intent(this, MainActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(i);
-        } else {
-            tilPassword.setError(Lang.get(this, Lang.ERR_WRONG));
-        }
+        MaterialButton btn = findViewById(R.id.btnLogin);
+        btn.setEnabled(false);
+
+        FirebaseAuth.getInstance()
+                .signInWithEmailAndPassword(email, pass)
+                .addOnCompleteListener(task -> {
+                    btn.setEnabled(true);
+                    if (task.isSuccessful()) {
+                        Intent i = new Intent(this, MainActivity.class);
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(i);
+                    } else {
+                        Exception e = task.getException();
+                        if (e instanceof FirebaseAuthInvalidUserException
+                                || e instanceof FirebaseAuthInvalidCredentialsException) {
+                            tilPassword.setError(Lang.get(this, Lang.ERR_WRONG));
+                        } else if (e instanceof FirebaseNetworkException) {
+                            tilPassword.setError(Lang.get(this, Lang.ERR_NETWORK));
+                        } else {
+                            tilPassword.setError(Lang.get(this, Lang.ERR_GENERIC));
+                        }
+                    }
+                });
     }
 }

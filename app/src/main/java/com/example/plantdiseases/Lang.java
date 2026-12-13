@@ -26,8 +26,19 @@ public class Lang {
     public static final int ERR_EMAIL_EXISTS = 15;
     public static final int ERR_WRONG = 16;
     public static final int REG_OK = 17;
+    public static final int ERR_NETWORK = 18;
+    public static final int ERR_GENERIC = 19;
+    public static final int MY_FARMS = 20;
+    public static final int ADD_FARM = 21;
+    public static final int FARM_NAME = 22;
+    public static final int FARM_LOCATION = 23;
+    public static final int SAVE = 24;
+    public static final int CANCEL = 25;
+    public static final int NO_FARMS = 26;
+    public static final int LOGOUT = 27;
+    public static final int HELLO = 28;
 
-    // Порядок: ru, hy, en
+    // Порядок языков: ru, hy, en
     private static final String[][] TEXTS = {
             /* 0 */ {
             "Управляйте теплицами. Следите за состоянием растений. Сохраняйте историю хозяйства.",
@@ -57,7 +68,26 @@ public class Lang {
             /* 16 */ {"Неверная почта или пароль",
             "Սխալ էլ. փոստ կամ գաղտնաբառ",
             "Wrong email or password"},
-            /* 17 */ {"Аккаунт создан", "Հաշիվը ստեղծված է", "Account created"}
+            /* 17 */ {"Аккаунт создан", "Հաշիվը ստեղծված է", "Account created"},
+            /* 18 */ {"Нет подключения к интернету",
+            "Ինտերնետ կապ չկա",
+            "No internet connection"},
+            /* 19 */ {"Что-то пошло не так. Попробуйте ещё раз",
+            "Ինչ-որ բան սխալ ընթացավ։ Փորձեք կրկին",
+            "Something went wrong. Please try again"},
+            /* 20 */ {"Мои хозяйства", "Իմ տնտեսությունները", "My farms"},
+            /* 21 */ {"Добавить хозяйство", "Ավելացնել տնտեսություն", "Add farm"},
+            /* 22 */ {"Название хозяйства", "Տնտեսության անվանումը", "Farm name"},
+            /* 23 */ {"Местоположение (например, Абовян)",
+            "Գտնվելու վայրը (օր.՝ Աբովյան)",
+            "Location (e.g. Abovyan)"},
+            /* 24 */ {"Сохранить", "Պահպանել", "Save"},
+            /* 25 */ {"Отмена", "Չեղարկել", "Cancel"},
+            /* 26 */ {"У вас пока нет хозяйств.\nНажмите «+», чтобы добавить.",
+            "Դուք դեռ տնտեսություններ չունեք։\nԱվելացնելու համար սեղմեք «+»։",
+            "You have no farms yet.\nTap “+” to add one."},
+            /* 27 */ {"Выйти", "Դուրս գալ", "Log out"},
+            /* 28 */ {"Здравствуйте", "Բարև", "Hello"}
     };
 
     public static String get(Context c, int key) {
