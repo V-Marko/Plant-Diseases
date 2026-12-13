@@ -20,4 +20,10 @@
         <item name="android:textColor">@color/green_dark</item>
         <item name="android:background">@drawable/bg_lang_normal</item>
     </style>
+    <style name="NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/green_pale</item>
+    </style>
+    <style name="NavStyle" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/NavIndicator</item>
+    </style>
 </resources>

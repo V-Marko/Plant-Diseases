@@ -23,6 +23,7 @@
         <activity android:name=".RegisterActivity" android:exported="false" />
 
         <activity android:name=".MainActivity" android:exported="false" />
-
+        <activity android:name=".FarmsActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
     </application>
 </manifest>
