@@ -8,23 +8,6 @@ public class Lang {
     private static final String PREFS = "settings";
     private static final String KEY = "lang";
 
-    public static final int WELCOME = 29;
-    public static final int BANNER = 30;
-    public static final int FARMS_COUNT = 31;
-    public static final int GREENHOUSES = 32;
-    public static final int QUICK = 33;
-    public static final int DIAGNOSTICS = 34;
-    public static final int REMINDERS = 35;
-    public static final int NO_REMINDERS = 36;
-    public static final int NAV_HOME = 37;
-    public static final int NAV_FARMS = 38;
-    public static final int NAV_DIAG = 39;
-    public static final int NAV_JOURNAL = 40;
-    public static final int NAV_PROFILE = 41;
-    public static final int SOON = 42;
-
-
-
     public static final int SUBTITLE = 0;
     public static final int LOGIN = 1;
     public static final int REGISTER = 2;
@@ -55,7 +38,20 @@ public class Lang {
     public static final int LOGOUT = 27;
     public static final int HELLO = 28;
 
-
+    public static final int WELCOME = 29;
+    public static final int BANNER = 30;
+    public static final int FARMS_COUNT = 31;
+    public static final int GREENHOUSES = 32;
+    public static final int QUICK = 33;
+    public static final int DIAGNOSTICS = 34;
+    public static final int REMINDERS = 35;
+    public static final int NO_REMINDERS = 36;
+    public static final int NAV_HOME = 37;
+    public static final int NAV_FARMS = 38;
+    public static final int NAV_DIAG = 39;
+    public static final int NAV_JOURNAL = 40;
+    public static final int NAV_PROFILE = 41;
+    public static final int SOON = 42;
 
     public static final int SETTINGS = 43;
     public static final int LANGUAGE = 44;
@@ -65,6 +61,20 @@ public class Lang {
     public static final int NAME_SAVED = 48;
     public static final int ACCOUNT = 49;
     public static final int LOGOUT_CONFIRM = 50;
+    public static final int OLD_PASSWORD = 51;
+    public static final int NEW_PASSWORD = 52;
+    public static final int PASSWORD_CHANGED = 53;
+
+    public static final int NOTIFICATIONS = 54;
+    public static final int NOTIF_WATERING = 55;
+    public static final int NOTIF_WATERING_SUB = 56;
+    public static final int NOTIF_DISEASE = 57;
+    public static final int NOTIF_DISEASE_SUB = 58;
+    public static final int NOTIF_DENIED = 59;
+    public static final int ABOUT = 60;
+    public static final int VERSION = 61;
+    public static final int ABOUT_TEXT = 62;
+    public static final int CLOSE = 63;
 
     // Порядок языков: ru, hy, en
     private static final String[][] TEXTS = {
@@ -117,33 +127,54 @@ public class Lang {
             /* 27 */ {"Выйти", "Դուրս գալ", "Log out"},
             /* 28 */ {"Здравствуйте", "Բարև", "Hello"},
             /* 29 */ {"Добро пожаловать!", "Բարի գալուստ։", "Welcome!"},
-/* 30 */ {"Ваши хозяйства и растения под контролем.",
+            /* 30 */ {"Ваши хозяйства и растения под контролем.",
             "Ձեր տնտեսություններն ու բույսերը վերահսկողության տակ են։",
             "Your farms and plants are under control."},
-/* 31 */ {"Хозяйства", "Տնտեսություններ", "Farms"},
-/* 32 */ {"Теплиц", "Ջերմոցներ", "Greenhouses"},
-/* 33 */ {"Быстрые действия", "Արագ գործողություններ", "Quick actions"},
-/* 34 */ {"Диагностика", "Ախտորոշում", "Diagnostics"},
-/* 35 */ {"Ближайшие напоминания", "Մոտակա հիշեցումներ", "Upcoming reminders"},
-/* 36 */ {"Пока нет напоминаний. Они появятся, когда вы настроите расписание полива.",
+            /* 31 */ {"Хозяйства", "Տնտեսություններ", "Farms"},
+            /* 32 */ {"Теплиц", "Ջերմոցներ", "Greenhouses"},
+            /* 33 */ {"Быстрые действия", "Արագ գործողություններ", "Quick actions"},
+            /* 34 */ {"Диагностика", "Ախտորոշում", "Diagnostics"},
+            /* 35 */ {"Ближайшие напоминания", "Մոտակա հիշեցումներ", "Upcoming reminders"},
+            /* 36 */ {"Пока нет напоминаний. Они появятся, когда вы настроите расписание полива.",
             "Հիշեցումներ դեռ չկան։ Դրանք կհայտնվեն, երբ կարգավորեք ջրելու ժամանակացույցը։",
             "No reminders yet. They will appear once you set up a watering schedule."},
-/* 37 */ {"Главная", "Գլխավոր", "Home"},
-/* 38 */ {"Хозяйства", "Տնտեսություններ", "Farms"},
-/* 39 */ {"Диагностика", "Ախտորոշում", "Diagnostics"},
-/* 40 */ {"Журнал", "Օրագիր", "Journal"},
-/* 41 */ {"Профиль", "Պրոֆիլ", "Profile"},
-/* 42 */ {"Скоро будет доступно", "Շուտով հասանելի կլինի", "Coming soon"},
+            /* 37 */ {"Главная", "Գլխավոր", "Home"},
+            /* 38 */ {"Хозяйства", "Տնտեսություններ", "Farms"},
+            /* 39 */ {"Диагностика", "Ախտորոշում", "Diagnostics"},
+            /* 40 */ {"Журнал", "Օրագիր", "Journal"},
+            /* 41 */ {"Профиль", "Պրոֆիլ", "Profile"},
+            /* 42 */ {"Скоро будет доступно", "Շուտով հասանելի կլինի", "Coming soon"},
             /* 43 */ {"Настройки", "Կարգավորումներ", "Settings"},
-/* 44 */ {"Язык приложения", "Հավելվածի լեզուն", "App language"},
-/* 45 */ {"Изменить имя", "Փոխել անունը", "Change name"},
-/* 46 */ {"Сменить пароль", "Փոխել գաղտնաբառը", "Change password"},
-/* 47 */ {"Письмо для смены пароля отправлено на вашу почту",
+            /* 44 */ {"Язык приложения", "Հավելվածի լեզուն", "App language"},
+            /* 45 */ {"Изменить имя", "Փոխել անունը", "Change name"},
+            /* 46 */ {"Сменить пароль", "Փոխել գաղտնաբառը", "Change password"},
+            /* 47 */ {"Письмо для смены пароля отправлено на вашу почту",
             "Գաղտնաբառը փոխելու նամակը ուղարկվել է ձեր էլ. փոստին",
             "A password reset email has been sent to your address"},
-/* 48 */ {"Имя сохранено", "Անունը պահպանված է", "Name saved"},
-/* 49 */ {"Аккаунт", "Հաշիվ", "Account"},
-/* 50 */ {"Выйти из аккаунта?", "Դուրս գա՞լ հաշվից", "Log out of your account?"},
+            /* 48 */ {"Имя сохранено", "Անունը պահպանված է", "Name saved"},
+            /* 49 */ {"Аккаунт", "Հաշիվ", "Account"},
+            /* 50 */ {"Выйти из аккаунта?", "Դուրս գա՞լ հաշվից", "Log out of your account?"},
+            /* 51 */ {"Текущий пароль", "Ընթացիկ գաղտնաբառ", "Current password"},
+            /* 52 */ {"Новый пароль", "Նոր գաղտնաբառ", "New password"},
+            /* 53 */ {"Пароль изменён", "Գաղտնաբառը փոխվել է", "Password changed"},
+            /* 54 */ {"Уведомления", "Ծանուցումներ", "Notifications"},
+            /* 55 */ {"Напоминания о поливе", "Ջրելու հիշեցումներ", "Watering reminders"},
+            /* 56 */ {"По расписанию полива ваших теплиц",
+            "Ըստ ձեր ջերմոցների ջրելու ժամանակացույցի",
+            "Based on your greenhouse watering schedule"},
+            /* 57 */ {"Предупреждения о болезнях", "Զգուշացումներ հիվանդությունների մասին", "Disease alerts"},
+            /* 58 */ {"Новые случаи болезней в вашем регионе",
+            "Հիվանդությունների նոր դեպքեր ձեր տարածաշրջանում",
+            "New disease cases in your region"},
+            /* 59 */ {"Разрешите уведомления в настройках телефона",
+            "Թույլատրեք ծանուցումները հեռախոսի կարգավորումներում",
+            "Please allow notifications in your phone settings"},
+            /* 60 */ {"О приложении", "Հավելվածի մասին", "About the app"},
+            /* 61 */ {"Версия", "Տարբերակ", "Version"},
+            /* 62 */ {"PlantDiseases помогает фермерам, выращивающим помидоры и перец: управлять хозяйствами и теплицами, вести журнал, получать напоминания о поливе и вовремя находить болезни растений.",
+            "PlantDiseases-ը օգնում է լոլիկ և պղպեղ աճեցնող ֆերմերներին՝ կառավարել տնտեսություններն ու ջերմոցները, վարել օրագիր, ստանալ ջրելու հիշեցումներ և ժամանակին հայտնաբերել բույսերի հիվանդությունները։",
+            "PlantDiseases helps tomato and pepper farmers manage farms and greenhouses, keep a journal, get watering reminders and spot plant diseases early."},
+            /* 63 */ {"Закрыть", "Փակել", "Close"}
     };
 
     public static String get(Context c, int key) {

@@ -8,6 +8,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -50,6 +53,16 @@ public class FarmsActivity extends AppCompatActivity {
 
         getWindow().setStatusBarColor(getColor(R.color.green_light));
         setContentView(R.layout.activity_farms);
+        NavBar.setup(this, R.id.nav_farms);
+
+        // Отступы только сверху и по бокам: нижний отступ меню добавляет само,
+        // иначе под ним остаётся зелёная полоса
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.farmsRoot), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            return insets;
+        });
 
         ((TextView) findViewById(R.id.tvHello))
                 .setText(Lang.get(this, Lang.HELLO) + ", " + Auth.getName(this));
@@ -131,6 +144,7 @@ public class FarmsActivity extends AppCompatActivity {
             farm.put("name", name);
             farm.put("location", loc);
             farm.put("createdAt", FieldValue.serverTimestamp());
+
 
             db.collection("farms").add(farm)
                     .addOnFailureListener(e -> {

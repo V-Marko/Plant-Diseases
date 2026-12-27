@@ -6,4 +6,5 @@
     <color name="text_primary">#1F2A1F</color>
     <color name="text_secondary">#5F6F5F</color>
     <color name="white">#FFFFFF</color>
+    <color name= "black">#000000</color>
 </resources>

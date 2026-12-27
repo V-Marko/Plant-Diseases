@@ -2,15 +2,12 @@ package com.example.plantdiseases;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -25,7 +22,6 @@ public class MainActivity extends AppCompatActivity {
     private String uid;
     private ListenerRegistration registration;
     private TextView tvFarmsCount, tvGhCount;
-    private BottomNavigationView nav;
     private String shownLang;
     private TextView tvHello;
 
@@ -71,21 +67,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.cardDiag).setOnClickListener(v -> soon());
         findViewById(R.id.btnProfile).setOnClickListener(v -> showProfile());
 
-        nav = findViewById(R.id.bottomNav);
-        nav.getMenu().findItem(R.id.nav_home).setTitle(Lang.get(this, Lang.NAV_HOME));
-        nav.getMenu().findItem(R.id.nav_farms).setTitle(Lang.get(this, Lang.NAV_FARMS));
-        nav.getMenu().findItem(R.id.nav_diag).setTitle(Lang.get(this, Lang.NAV_DIAG));
-        nav.getMenu().findItem(R.id.nav_journal).setTitle(Lang.get(this, Lang.NAV_JOURNAL));
-        nav.getMenu().findItem(R.id.nav_profile).setTitle(Lang.get(this, Lang.NAV_PROFILE));
-
-        nav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_home) return true;
-            if (id == R.id.nav_farms) openFarms(false);
-            else if (id == R.id.nav_profile) showProfile();
-            else soon();
-            return false; // подсветка остаётся на «Главная»
-        });
+        NavBar.setup(this, R.id.nav_home);
     }
 
     @Override

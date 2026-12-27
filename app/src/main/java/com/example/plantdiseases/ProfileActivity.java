@@ -17,6 +17,17 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.provider.Settings;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
+import com.google.android.material.materialswitch.MaterialSwitch;
+
+
 public class ProfileActivity extends AppCompatActivity {
 
     private FirebaseUser user;
@@ -37,6 +48,7 @@ public class ProfileActivity extends AppCompatActivity {
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
                 .setAppearanceLightStatusBars(true);
         setContentView(R.layout.activity_profile);
+        NavBar.setup(this, R.id.nav_profile);
 
         // Тексты
         ((TextView) findViewById(R.id.tvTitle)).setText(Lang.get(this, Lang.NAV_PROFILE));
@@ -45,6 +57,15 @@ public class ProfileActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvRowName)).setText(Lang.get(this, Lang.EDIT_NAME));
         ((TextView) findViewById(R.id.tvRowPassword)).setText(Lang.get(this, Lang.CHANGE_PASSWORD));
         ((TextView) findViewById(R.id.tvRowLogout)).setText(Lang.get(this, Lang.LOGOUT));
+
+        ((TextView) findViewById(R.id.tvNotifTitle)).setText(Lang.get(this, Lang.NOTIFICATIONS));
+        ((TextView) findViewById(R.id.tvWateringTitle)).setText(Lang.get(this, Lang.NOTIF_WATERING));
+        ((TextView) findViewById(R.id.tvWateringSub)).setText(Lang.get(this, Lang.NOTIF_WATERING_SUB));
+        ((TextView) findViewById(R.id.tvRowAbout)).setText(Lang.get(this, Lang.ABOUT));
+
+        bindSwitch(findViewById(R.id.swWatering), Notif.WATERING);
+        findViewById(R.id.rowAbout).setOnClickListener(v -> showAbout());
+
 
         tvName = findViewById(R.id.tvName);
         tvInitial = findViewById(R.id.tvInitial);
@@ -68,11 +89,55 @@ public class ProfileActivity extends AppCompatActivity {
         findViewById(R.id.rowPassword).setOnClickListener(v -> sendPasswordReset());
         findViewById(R.id.rowLogout).setOnClickListener(v -> confirmLogout());
     }
+    private void bindSwitch(MaterialSwitch sw, String key) {
+        sw.setChecked(Notif.get(this, key));
+        sw.setOnCheckedChangeListener((b, checked) -> {
+            Notif.set(this, key, checked);
+            if (checked && !hasNotifPermission()) {
+                pendingSwitch = sw;
+                permLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+            }
+        });
+    }
 
+    private boolean hasNotifPermission() {
+        return Build.VERSION.SDK_INT < 33
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED;
+    }
+
+    private void showAbout() {
+        String version = "1.0";
+        try {
+            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) { }
+
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(getString(R.string.app_name))
+                .setMessage(Lang.get(this, Lang.VERSION) + ": " + version + "\n\n"
+                        + Lang.get(this, Lang.ABOUT_TEXT))
+                .setPositiveButton(Lang.get(this, Lang.CLOSE), null)
+                .show();
+    }
+
+    private MaterialSwitch pendingSwitch;
+
+
+    private final ActivityResultLauncher<String> permLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (!granted && pendingSwitch != null) {
+                    pendingSwitch.setChecked(false); // и сохранится как «выключено»
+                    Toast.makeText(this, Lang.get(this, Lang.NOTIF_DENIED), Toast.LENGTH_LONG).show();
+                    Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    startActivity(i);
+                }
+                pendingSwitch = null;
+            });
     private void showName() {
         String name = Auth.getName(this);
         tvName.setText(name);
-        tvInitial.setText(name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase());
+        tvInitial.setText(name.substring(0, 1));
     }
 
     private void select(TextView chip, boolean selected) {

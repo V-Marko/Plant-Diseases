@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_welcome_gradient"
-    android:fitsSystemWindows="true"
+    android:id="@+id/farmsRoot"
     tools:context=".FarmsActivity">
 
     <LinearLayout
@@ -92,5 +92,7 @@
                 app:icon="@android:drawable/ic_input_add"
                 app:iconTint="@color/white" />
         </FrameLayout>
+
+        <include layout="@layout/nav_bar" />
     </LinearLayout>
 </FrameLayout>
